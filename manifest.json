@@ -1,0 +1,103 @@
+{
+  "id": "tenko.workspace.recent",
+  "name": "Recent Files",
+  "version": "0.20.0",
+  "description": "Arrange New Tab, favorites, recent files and launcher shortcuts.",
+  "runtime": "wasm",
+  "component": "plugin.component.wasm",
+  "minApiVersion": "1.0.0",
+  "capabilities": {},
+  "contributes": {
+    "workspace": {
+      "widget": "view",
+      "surface": "recent",
+      "sources": [
+        "documents"
+      ]
+    },
+    "widgets": [
+      {
+        "id": "view",
+        "label": "Recent Files",
+        "icon": "layout",
+        "menus": [
+          "panel"
+        ],
+        "formFactors": [
+          "desktop"
+        ],
+        "size": {
+          "width": 670,
+          "height": 500
+        }
+      }
+    ],
+    "settings": {
+      "fields": [
+        {
+          "id": "launcher",
+          "type": "select",
+          "label": "First action on New Tab",
+          "default": "create",
+          "options": [
+            {
+              "value": "create",
+              "label": "Create File"
+            },
+            {
+              "value": "open",
+              "label": "Open File"
+            },
+            {
+              "value": "plugin",
+              "label": "Start Plugin"
+            }
+          ]
+        },
+        {
+          "id": "launch-count",
+          "type": "number",
+          "label": "Files per section on New Tab",
+          "default": 100,
+          "min": 1,
+          "max": 100,
+          "integer": true,
+          "step": 1
+        },
+        {
+          "id": "editor-view",
+          "type": "select",
+          "label": "New Tab and Open Recent File",
+          "description": "Standard is Tenko's own layout. Recent first lists recent files first on New Tab and groups the menu by day. A personal copy can also reorder New Tab's actions and lists, choose its columns and heading, and set the menu's grouping and second line.",
+          "default": "standard",
+          "options": [
+            {
+              "value": "standard",
+              "label": "Standard"
+            },
+            {
+              "value": "recent-first",
+              "label": "Recent first"
+            }
+          ]
+        }
+      ]
+    },
+    "orchestration": {
+      "intent": "recent-documents",
+      "description": "Revisit recently opened documents or favorites from New Tab.",
+      "keywords": [
+        "recent documents",
+        "recent files",
+        "recently opened",
+        "last opened file",
+        "favorite files"
+      ],
+      "domains": [
+        "history",
+        "documents",
+        "navigation"
+      ]
+    }
+  }
+}
