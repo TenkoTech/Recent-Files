@@ -1,9 +1,24 @@
 {
   "id": "tenko.workspace.recent",
   "name": "Recent Files",
-  "version": "0.20.0",
+  "version": "0.20.1",
   "description": "Arrange New Tab, favorites, recent files and launcher shortcuts.",
   "runtime": "wasm",
+  "activation": {
+    "commands": [
+      "view.open"
+    ]
+  },
+  "services": {
+    "required": [
+      "settings",
+      "vault"
+    ],
+    "optional": [
+      "document",
+      "index"
+    ]
+  },
   "component": "plugin.component.wasm",
   "minApiVersion": "1.0.0",
   "capabilities": {},
